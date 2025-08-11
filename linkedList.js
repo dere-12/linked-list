@@ -118,6 +118,64 @@ class LinkedList {
     str += " -> null";
     return str;
   }
+
+  insertAt(value, index) {
+    if (index < 0 || index > this.size()) {
+      return null;
+    }
+
+    if (index === 0) {
+      this.prepend(value);
+      return;
+    }
+
+    if (index === this.size) {
+      this.append(value);
+      return;
+    }
+
+    let currentNode = this.head;
+    let count = 0;
+
+    while (count < index - 1) {
+      currentNode = currentNode.nextNode;
+      count++;
+    }
+
+    const newNode = new Node();
+    newNode.value = value;
+
+    newNode.nextNode = currentNode.nextNode;
+    currentNode.nextNode = newNode;
+  }
+
+  removeAt(index) {
+    if (index < 0 || index >= this.size()) {
+      return null;
+    }
+
+    if (index === 0) {
+      this.head = this.head.nextNode;
+      if (this.head === null) {
+        this.tail = null;
+      }
+      return;
+    }
+
+    let currentNode = this.head;
+    let count = 0;
+
+    while (count < index - 1) {
+      currentNode = currentNode.nextNode;
+      count++;
+    }
+
+    currentNode.nextNode = currentNode.nextNode.nextNode;
+
+    if (currentNode.nextNode === null) {
+      this.tail = currentNode;
+    }
+  }
 }
 
 class Node {
